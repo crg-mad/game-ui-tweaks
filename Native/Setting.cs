@@ -18,13 +18,12 @@ namespace UICleaner
     }
 
     [FileLocation("ModsSettings/UICleaner/UICleaner")]
-    [SettingsUIGroupOrder(Layout, VanillaButtons, ModButtons, UnifiedRoadTools, SnappingDefaults)]
+    [SettingsUIGroupOrder(VanillaButtons, ModButtons, UnifiedRoadTools, SnappingDefaults)]
     [SettingsUIShowGroupName(VanillaButtons, ModButtons, UnifiedRoadTools, SnappingDefaults)]
     public sealed class Setting : ModSetting
     {
         internal const string AssetName = nameof(UICleaner);
         public const string MainTab = "Main";
-        public const string Layout = "Layout";
         public const string VanillaButtons = "VanillaButtons";
         public const string ModButtons = "ModButtons";
         public const string UnifiedRoadTools = "UnifiedRoadTools";
@@ -35,20 +34,6 @@ namespace UICleaner
         public Setting(IMod mod) : base(mod)
         {
             SetDefaults();
-        }
-
-        [SettingsUIButton]
-        [SettingsUISection(MainTab, Layout)]
-        public bool ResetSettings
-        {
-            set
-            {
-                if (!value) return;
-
-                SetDefaults();
-                Apply();
-                _ = AssetDatabase.global.SaveSpecificSetting(AssetName);
-            }
         }
 
         [SettingsUISection(MainTab, VanillaButtons)]
@@ -65,6 +50,13 @@ namespace UICleaner
 
         [SettingsUISection(MainTab, VanillaButtons)]
         public ButtonPlacement Chirper { get; set; }
+
+        [SettingsUIButton]
+        [SettingsUISection(MainTab, VanillaButtons)]
+        public bool ResetVanillaButtons
+        {
+            set { if (value) ResetSection(SetVanillaButtonDefaults); }
+        }
 
         // Keep the original properties as the saved values. The dropdowns below expose the effective values.
         [SettingsUIHidden]
@@ -151,6 +143,13 @@ namespace UICleaner
             set { if (!IsTrafficLightsEnhancementInactive()) TrafficLightsEnhancement = value; }
         }
 
+        [SettingsUIButton]
+        [SettingsUISection(MainTab, ModButtons)]
+        public bool ResetModButtons
+        {
+            set { if (value) ResetSection(SetModButtonDefaults); }
+        }
+
         [SettingsUISection(MainTab, UnifiedRoadTools)]
         public bool ToggleUnification { get; set; }
 
@@ -158,13 +157,32 @@ namespace UICleaner
         [SettingsUIDisableByCondition(typeof(Setting), nameof(AreRoadOptionsDisabled))]
         public bool MoveParallelMode { get; set; }
 
+        [SettingsUIHidden]
+        public bool EnableSnapAllButton { get; set; }
+
+        [Exclude]
         [SettingsUISection(MainTab, UnifiedRoadTools)]
         [SettingsUIDisableByCondition(typeof(Setting), nameof(AreRoadOptionsDisabled))]
-        public bool EnableSnapAllButton { get; set; }
+        public bool DisableSnapAllButton
+        {
+            get => !EnableSnapAllButton;
+            set => EnableSnapAllButton = !value;
+        }
 
         [SettingsUISection(MainTab, UnifiedRoadTools)]
         [SettingsUIDisableByCondition(typeof(Setting), nameof(AreRoadOptionsDisabled))]
         public bool HidePackRow { get; set; }
+
+        [SettingsUISection(MainTab, UnifiedRoadTools)]
+        [SettingsUIDisableByCondition(typeof(Setting), nameof(AreAnarchyOptionsDisabled))]
+        public bool CollapseAnarchyOptions { get; set; }
+
+        [SettingsUIButton]
+        [SettingsUISection(MainTab, UnifiedRoadTools)]
+        public bool ResetUnifiedRoadTools
+        {
+            set { if (value) ResetSection(SetUnifiedRoadToolDefaults); }
+        }
 
         [SettingsUISection(MainTab, SnappingDefaults)]
         public bool SnapToExistingGeometry { get; set; }
@@ -190,7 +208,16 @@ namespace UICleaner
         [SettingsUISection(MainTab, SnappingDefaults)]
         public bool SnapToZoneGrid { get; set; }
 
+        [SettingsUIButton]
+        [SettingsUISection(MainTab, SnappingDefaults)]
+        public bool ResetSnappingDefaults
+        {
+            set { if (value) ResetSection(SetSnappingDefaults); }
+        }
+
         public bool AreRoadOptionsDisabled() => !ToggleUnification;
+
+        public bool AreAnarchyOptionsDisabled() => AreRoadOptionsDisabled() || IsModInactive("Anarchy");
 
         public bool IsRoadBuilderInactive() => IsModInactive("RoadBuilder");
         public bool IsPlatterInactive() => IsModInactive("Platter");
@@ -240,11 +267,30 @@ namespace UICleaner
 
         public override void SetDefaults()
         {
+            SetVanillaButtonDefaults();
+            SetModButtonDefaults();
+            SetUnifiedRoadToolDefaults();
+            SetSnappingDefaults();
+        }
+
+        private void ResetSection(Action setDefaults)
+        {
+            setDefaults();
+            Apply();
+            _ = AssetDatabase.global.SaveSpecificSetting(AssetName);
+        }
+
+        private void SetVanillaButtonDefaults()
+        {
             ContourLines = ButtonPlacement.KeepInPlace;
             Encyclopedia = ButtonPlacement.KeepInPlace;
             FollowedCitizens = ButtonPlacement.KeepInPlace;
             EventJournal = ButtonPlacement.KeepInPlace;
             Chirper = ButtonPlacement.KeepInPlace;
+        }
+
+        private void SetModButtonDefaults()
+        {
             RoadBuilder = ButtonPlacement.KeepInPlace;
             Platter = ButtonPlacement.KeepInPlace;
             Traffic = ButtonPlacement.KeepInPlace;
@@ -252,10 +298,19 @@ namespace UICleaner
             FindItPicker = ButtonPlacement.KeepInPlace;
             NetworkTools = ButtonPlacement.KeepInPlace;
             TrafficLightsEnhancement = ButtonPlacement.KeepInPlace;
-            ToggleUnification = false;
+        }
+
+        private void SetUnifiedRoadToolDefaults()
+        {
+            ToggleUnification = true;
             MoveParallelMode = true;
-            EnableSnapAllButton = false;
-            HidePackRow = true;
+            EnableSnapAllButton = true;
+            HidePackRow = false;
+            CollapseAnarchyOptions = true;
+        }
+
+        private void SetSnappingDefaults()
+        {
             SnapToExistingGeometry = true;
             SnapToCellLength = true;
             SnapToRightAngles = true;
@@ -283,13 +338,18 @@ namespace UICleaner
             {
                 { m_Setting.GetSettingsLocaleID(), "Game UI Tweaks" },
                 { m_Setting.GetOptionTabLocaleID(Setting.MainTab), "General" },
-                { m_Setting.GetOptionGroupLocaleID(Setting.Layout), "Layout" },
                 { m_Setting.GetOptionGroupLocaleID(Setting.VanillaButtons), "Vanilla Buttons" },
                 { m_Setting.GetOptionGroupLocaleID(Setting.ModButtons), "Mod Buttons" },
                 { m_Setting.GetOptionGroupLocaleID(Setting.UnifiedRoadTools), "Unified Road Tools" },
                 { m_Setting.GetOptionGroupLocaleID(Setting.SnappingDefaults), "Snapping Defaults" },
-                { m_Setting.GetOptionLabelLocaleID(nameof(Setting.ResetSettings)), "Reset Settings" },
-                { m_Setting.GetOptionDescLocaleID(nameof(Setting.ResetSettings)), "Return buttons to Keep in place, restore the vanilla road tool layout, and turn on all snapping defaults." },
+                { m_Setting.GetOptionLabelLocaleID(nameof(Setting.ResetVanillaButtons)), "Reset Vanilla Buttons" },
+                { m_Setting.GetOptionDescLocaleID(nameof(Setting.ResetVanillaButtons)), "Return all vanilla buttons to Keep in place." },
+                { m_Setting.GetOptionLabelLocaleID(nameof(Setting.ResetModButtons)), "Reset Mod Buttons" },
+                { m_Setting.GetOptionDescLocaleID(nameof(Setting.ResetModButtons)), "Return all supported mod buttons to Keep in place, including saved choices for inactive mods." },
+                { m_Setting.GetOptionLabelLocaleID(nameof(Setting.ResetUnifiedRoadTools)), "Reset Unified Road Tools" },
+                { m_Setting.GetOptionDescLocaleID(nameof(Setting.ResetUnifiedRoadTools)), "Restore the default Unified Road Tools layout and options." },
+                { m_Setting.GetOptionLabelLocaleID(nameof(Setting.ResetSnappingDefaults)), "Reset Snapping Defaults" },
+                { m_Setting.GetOptionDescLocaleID(nameof(Setting.ResetSnappingDefaults)), "Turn on all eight snapping defaults." },
                 { m_Setting.GetEnumValueLocaleID(ButtonPlacement.KeepInPlace), "Keep in place" },
                 { m_Setting.GetEnumValueLocaleID(ButtonPlacement.MoveToUniversalMods), "Move to Universal Mods" },
                 { m_Setting.GetEnumValueLocaleID(ButtonPlacement.Hide), "Hide" },
@@ -319,12 +379,14 @@ namespace UICleaner
                 { m_Setting.GetOptionDescLocaleID(nameof(Setting.TrafficLightsEnhancementPlacement)), "The traffic-light button on the top-left toolbar. Available when Traffic Lights Enhancement is active." },
                 { m_Setting.GetOptionLabelLocaleID(nameof(Setting.ToggleUnification)), "Toggle Unification" },
                 { m_Setting.GetOptionDescLocaleID(nameof(Setting.ToggleUnification)), "Apply the road tool choices below. Turn this off to restore the vanilla layout while keeping your choices." },
-                { m_Setting.GetOptionLabelLocaleID(nameof(Setting.MoveParallelMode)), "Move Parallel Mode" },
+                { m_Setting.GetOptionLabelLocaleID(nameof(Setting.MoveParallelMode)), "Combine Snapping & Parallel Tool Row" },
                 { m_Setting.GetOptionDescLocaleID(nameof(Setting.MoveParallelMode)), "Place Parallel Mode at the end of a combined Options row. Show its offset controls in a row below when active." },
-                { m_Setting.GetOptionLabelLocaleID(nameof(Setting.EnableSnapAllButton)), "Enable Snap All Button" },
-                { m_Setting.GetOptionDescLocaleID(nameof(Setting.EnableSnapAllButton)), "Show the Snap All star in the Snapping or Options row when the game offers it." },
+                { m_Setting.GetOptionLabelLocaleID(nameof(Setting.DisableSnapAllButton)), "Disable Snap All Button" },
+                { m_Setting.GetOptionDescLocaleID(nameof(Setting.DisableSnapAllButton)), "Hide the Snap All star in the Snapping or Options row." },
                 { m_Setting.GetOptionLabelLocaleID(nameof(Setting.HidePackRow)), "Hide Pack Row" },
                 { m_Setting.GetOptionDescLocaleID(nameof(Setting.HidePackRow)), "Hide the Pack row while browsing Roads or placing roads, paths, and leisure piers. The empty panel also disappears before you select a road." },
+                { m_Setting.GetOptionLabelLocaleID(nameof(Setting.CollapseAnarchyOptions)), "Collapse Anarchy Options" },
+                { m_Setting.GetOptionDescLocaleID(nameof(Setting.CollapseAnarchyOptions)), "Group Anarchy's Left, Right, and General controls under three expandable buttons. Requires Anarchy and Toggle Unification." },
                 { m_Setting.GetOptionLabelLocaleID(nameof(Setting.SnapToExistingGeometry)), "Snap to existing geometry" },
                 { m_Setting.GetOptionDescLocaleID(nameof(Setting.SnapToExistingGeometry)), "Start with snapping to existing geometry enabled when available." },
                 { m_Setting.GetOptionLabelLocaleID(nameof(Setting.SnapToCellLength)), "Snap to zoning cell length" },

@@ -32,6 +32,8 @@ namespace UICleaner
             BindValue(nameof(Setting.MoveParallelMode), settings => settings.MoveParallelMode);
             BindValue(nameof(Setting.EnableSnapAllButton), settings => settings.EnableSnapAllButton);
             BindValue(nameof(Setting.HidePackRow), settings => settings.HidePackRow);
+            BindValue(nameof(Setting.CollapseAnarchyOptions),
+                settings => settings.CollapseAnarchyOptions && !settings.AreAnarchyOptionsDisabled());
             m_Setting.onSettingsApplied += OnSettingsApplied;
         }
 

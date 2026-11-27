@@ -6,7 +6,7 @@ import {
     type ComponentType, type ReactElement, type ReactNode,
 } from "react";
 
-const sectionPath = "game-ui/game/components/tool-options/mouse-tool-options/mouse-tool-options.tsx";
+export const sectionPath = "game-ui/game/components/tool-options/mouse-tool-options/mouse-tool-options.tsx";
 const panelPath = "game-ui/game/components/tool-options/tool-options-panel.tsx";
 const controlSchemePath = "game-ui/common/hooks/use-control-scheme.tsx";
 const navigationScopePath = "game-ui/common/focus/auto-navigation-scope.tsx";
@@ -14,13 +14,13 @@ const localizationPath = "game-ui/common/localization/loc.generated.ts";
 const snappingStar = "Media/Tools/Snap Options/All.svg";
 const parallelToggle = "Media/Tools/Net Tool/Parallel.svg";
 const roadsMenuIcon = /(?:^|\/)Media\/Game\/Icons\/Roads\.svg$/i;
-const activePlacementTool$ = bindValue("UICleaner", "activePlacementTool", false);
-const toggleUnification$ = bindValue("UICleaner", "ToggleUnification", false);
+export const activePlacementTool$ = bindValue("UICleaner", "activePlacementTool", false);
+const toggleUnification$ = bindValue("UICleaner", "ToggleUnification", true);
 const moveParallelMode$ = bindValue("UICleaner", "MoveParallelMode", true);
-const enableSnapAllButton$ = bindValue("UICleaner", "EnableSnapAllButton", false);
-const hidePackRow$ = bindValue("UICleaner", "HidePackRow", true);
+const enableSnapAllButton$ = bindValue("UICleaner", "EnableSnapAllButton", true);
+const hidePackRow$ = bindValue("UICleaner", "HidePackRow", false);
 
-type SectionProps = { title?: ReactNode; children?: ReactNode; [name: string]: unknown };
+export type SectionProps = { title?: ReactNode; children?: ReactNode; [name: string]: unknown };
 type NavigationProps = { children?: ReactNode; initialFocused?: unknown };
 type RoadSection = "pack" | "parallel" | "snapping";
 type RowState = { snappingPresent: boolean; parallelNavigation: ReactElement<NavigationProps> | null };
