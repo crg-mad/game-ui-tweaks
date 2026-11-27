@@ -18,12 +18,15 @@ namespace UICleaner
     }
 
     [FileLocation("ModsSettings/UICleaner/UICleaner")]
+    [SettingsUITabOrder(ButtonsTab, RoadToolsTab, SnappingTab)]
     [SettingsUIGroupOrder(VanillaButtons, ModButtons, UnifiedRoadTools, SnappingDefaults)]
-    [SettingsUIShowGroupName(VanillaButtons, ModButtons, UnifiedRoadTools, SnappingDefaults)]
+    [SettingsUIShowGroupName(VanillaButtons, ModButtons)]
     public sealed class Setting : ModSetting
     {
         internal const string AssetName = nameof(UICleaner);
-        public const string MainTab = "Main";
+        public const string ButtonsTab = "Buttons";
+        public const string RoadToolsTab = "RoadTools";
+        public const string SnappingTab = "Snapping";
         public const string VanillaButtons = "VanillaButtons";
         public const string ModButtons = "ModButtons";
         public const string UnifiedRoadTools = "UnifiedRoadTools";
@@ -36,23 +39,23 @@ namespace UICleaner
             SetDefaults();
         }
 
-        [SettingsUISection(MainTab, VanillaButtons)]
+        [SettingsUISection(ButtonsTab, VanillaButtons)]
         public ButtonPlacement ContourLines { get; set; }
 
-        [SettingsUISection(MainTab, VanillaButtons)]
+        [SettingsUISection(ButtonsTab, VanillaButtons)]
         public ButtonPlacement Encyclopedia { get; set; }
 
-        [SettingsUISection(MainTab, VanillaButtons)]
+        [SettingsUISection(ButtonsTab, VanillaButtons)]
         public ButtonPlacement FollowedCitizens { get; set; }
 
-        [SettingsUISection(MainTab, VanillaButtons)]
+        [SettingsUISection(ButtonsTab, VanillaButtons)]
         public ButtonPlacement EventJournal { get; set; }
 
-        [SettingsUISection(MainTab, VanillaButtons)]
+        [SettingsUISection(ButtonsTab, VanillaButtons)]
         public ButtonPlacement Chirper { get; set; }
 
         [SettingsUIButton]
-        [SettingsUISection(MainTab, VanillaButtons)]
+        [SettingsUISection(ButtonsTab, VanillaButtons)]
         public bool ResetVanillaButtons
         {
             set { if (value) ResetSection(SetVanillaButtonDefaults); }
@@ -81,7 +84,7 @@ namespace UICleaner
         public ButtonPlacement TrafficLightsEnhancement { get; set; }
 
         [Exclude]
-        [SettingsUISection(MainTab, ModButtons)]
+        [SettingsUISection(ButtonsTab, ModButtons)]
         [SettingsUIDisableByCondition(typeof(Setting), nameof(IsRoadBuilderInactive))]
         public ButtonPlacement RoadBuilderPlacement
         {
@@ -90,7 +93,7 @@ namespace UICleaner
         }
 
         [Exclude]
-        [SettingsUISection(MainTab, ModButtons)]
+        [SettingsUISection(ButtonsTab, ModButtons)]
         [SettingsUIDisableByCondition(typeof(Setting), nameof(IsPlatterInactive))]
         public ButtonPlacement PlatterPlacement
         {
@@ -99,7 +102,7 @@ namespace UICleaner
         }
 
         [Exclude]
-        [SettingsUISection(MainTab, ModButtons)]
+        [SettingsUISection(ButtonsTab, ModButtons)]
         [SettingsUIDisableByCondition(typeof(Setting), nameof(IsTrafficInactive))]
         public ButtonPlacement TrafficPlacement
         {
@@ -108,7 +111,7 @@ namespace UICleaner
         }
 
         [Exclude]
-        [SettingsUISection(MainTab, ModButtons)]
+        [SettingsUISection(ButtonsTab, ModButtons)]
         [SettingsUIDisableByCondition(typeof(Setting), nameof(IsFindItInactive))]
         public ButtonPlacement FindItSearchPlacement
         {
@@ -117,7 +120,7 @@ namespace UICleaner
         }
 
         [Exclude]
-        [SettingsUISection(MainTab, ModButtons)]
+        [SettingsUISection(ButtonsTab, ModButtons)]
         [SettingsUIDisableByCondition(typeof(Setting), nameof(IsFindItInactive))]
         public ButtonPlacement FindItPickerPlacement
         {
@@ -126,7 +129,7 @@ namespace UICleaner
         }
 
         [Exclude]
-        [SettingsUISection(MainTab, ModButtons)]
+        [SettingsUISection(ButtonsTab, ModButtons)]
         [SettingsUIDisableByCondition(typeof(Setting), nameof(IsNetworkToolsInactive))]
         public ButtonPlacement NetworkToolsPlacement
         {
@@ -135,7 +138,7 @@ namespace UICleaner
         }
 
         [Exclude]
-        [SettingsUISection(MainTab, ModButtons)]
+        [SettingsUISection(ButtonsTab, ModButtons)]
         [SettingsUIDisableByCondition(typeof(Setting), nameof(IsTrafficLightsEnhancementInactive))]
         public ButtonPlacement TrafficLightsEnhancementPlacement
         {
@@ -144,16 +147,16 @@ namespace UICleaner
         }
 
         [SettingsUIButton]
-        [SettingsUISection(MainTab, ModButtons)]
+        [SettingsUISection(ButtonsTab, ModButtons)]
         public bool ResetModButtons
         {
             set { if (value) ResetSection(SetModButtonDefaults); }
         }
 
-        [SettingsUISection(MainTab, UnifiedRoadTools)]
+        [SettingsUISection(RoadToolsTab, UnifiedRoadTools)]
         public bool ToggleUnification { get; set; }
 
-        [SettingsUISection(MainTab, UnifiedRoadTools)]
+        [SettingsUISection(RoadToolsTab, UnifiedRoadTools)]
         [SettingsUIDisableByCondition(typeof(Setting), nameof(AreRoadOptionsDisabled))]
         public bool MoveParallelMode { get; set; }
 
@@ -161,7 +164,7 @@ namespace UICleaner
         public bool EnableSnapAllButton { get; set; }
 
         [Exclude]
-        [SettingsUISection(MainTab, UnifiedRoadTools)]
+        [SettingsUISection(RoadToolsTab, UnifiedRoadTools)]
         [SettingsUIDisableByCondition(typeof(Setting), nameof(AreRoadOptionsDisabled))]
         public bool DisableSnapAllButton
         {
@@ -169,47 +172,47 @@ namespace UICleaner
             set => EnableSnapAllButton = !value;
         }
 
-        [SettingsUISection(MainTab, UnifiedRoadTools)]
+        [SettingsUISection(RoadToolsTab, UnifiedRoadTools)]
         [SettingsUIDisableByCondition(typeof(Setting), nameof(AreRoadOptionsDisabled))]
         public bool HidePackRow { get; set; }
 
-        [SettingsUISection(MainTab, UnifiedRoadTools)]
+        [SettingsUISection(RoadToolsTab, UnifiedRoadTools)]
         [SettingsUIDisableByCondition(typeof(Setting), nameof(AreAnarchyOptionsDisabled))]
         public bool CollapseAnarchyOptions { get; set; }
 
         [SettingsUIButton]
-        [SettingsUISection(MainTab, UnifiedRoadTools)]
+        [SettingsUISection(RoadToolsTab, UnifiedRoadTools)]
         public bool ResetUnifiedRoadTools
         {
             set { if (value) ResetSection(SetUnifiedRoadToolDefaults); }
         }
 
-        [SettingsUISection(MainTab, SnappingDefaults)]
+        [SettingsUISection(SnappingTab, SnappingDefaults)]
         public bool SnapToExistingGeometry { get; set; }
 
-        [SettingsUISection(MainTab, SnappingDefaults)]
+        [SettingsUISection(SnappingTab, SnappingDefaults)]
         public bool SnapToCellLength { get; set; }
 
-        [SettingsUISection(MainTab, SnappingDefaults)]
+        [SettingsUISection(SnappingTab, SnappingDefaults)]
         public bool SnapToRightAngles { get; set; }
 
-        [SettingsUISection(MainTab, SnappingDefaults)]
+        [SettingsUISection(SnappingTab, SnappingDefaults)]
         public bool SnapToBuildingSides { get; set; }
 
-        [SettingsUISection(MainTab, SnappingDefaults)]
+        [SettingsUISection(SnappingTab, SnappingDefaults)]
         public bool SnapToShoreline { get; set; }
 
-        [SettingsUISection(MainTab, SnappingDefaults)]
+        [SettingsUISection(SnappingTab, SnappingDefaults)]
         public bool SnapToNearbyGeometry { get; set; }
 
-        [SettingsUISection(MainTab, SnappingDefaults)]
+        [SettingsUISection(SnappingTab, SnappingDefaults)]
         public bool SnapToGuideLines { get; set; }
 
-        [SettingsUISection(MainTab, SnappingDefaults)]
+        [SettingsUISection(SnappingTab, SnappingDefaults)]
         public bool SnapToZoneGrid { get; set; }
 
         [SettingsUIButton]
-        [SettingsUISection(MainTab, SnappingDefaults)]
+        [SettingsUISection(SnappingTab, SnappingDefaults)]
         public bool ResetSnappingDefaults
         {
             set { if (value) ResetSection(SetSnappingDefaults); }
@@ -337,7 +340,9 @@ namespace UICleaner
             return new Dictionary<string, string>
             {
                 { m_Setting.GetSettingsLocaleID(), "Game UI Tweaks" },
-                { m_Setting.GetOptionTabLocaleID(Setting.MainTab), "General" },
+                { m_Setting.GetOptionTabLocaleID(Setting.ButtonsTab), "Buttons" },
+                { m_Setting.GetOptionTabLocaleID(Setting.RoadToolsTab), "Unified Road Tools" },
+                { m_Setting.GetOptionTabLocaleID(Setting.SnappingTab), "Snapping Defaults" },
                 { m_Setting.GetOptionGroupLocaleID(Setting.VanillaButtons), "Vanilla Buttons" },
                 { m_Setting.GetOptionGroupLocaleID(Setting.ModButtons), "Mod Buttons" },
                 { m_Setting.GetOptionGroupLocaleID(Setting.UnifiedRoadTools), "Unified Road Tools" },

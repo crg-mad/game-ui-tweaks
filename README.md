@@ -1,6 +1,6 @@
 # Game UI Tweaks
 
-Open **Options → Game UI Tweaks**. Each supported button has three choices that take effect in the current city.
+Open **Options → Game UI Tweaks** and choose **Buttons**, **Unified Road Tools**, or **Snapping Defaults** from the tabs at the top. The **Buttons** tab contains both **Vanilla Buttons** and **Mod Buttons**. Each supported button has three choices that take effect in the current city.
 
 - **Keep in place** shows the button in its original toolbar.
 - **Move to Universal Mods** places the button in the built-in menu on the right and closes the gap it leaves.

@@ -1,3 +1,7 @@
+# Game UI Tweaks 1.4.1
+
+- Reorganized the settings page into sections: **Buttons**, **Unified Road Tools**, and **Snapping Defaults** tabs.
+
 # Game UI Tweaks 1.4.0
 
 - Added an **Anarchy Options** row with new **L**, **R**, and **G** buttons. Open or close Anarchy's original **Left**, **Right**, and **General** sections independently. The setting is grayed out when Anarchy is inactive/not installed.
