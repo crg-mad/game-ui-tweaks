@@ -1,0 +1,28 @@
+.removed-item {
+    display: none;
+}
+
+// Traffic uses the wrapper offsets to position its tool picker.
+.traffic-anchor {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 0;
+    height: var(--floatingToggleSize);
+    margin: 0;
+    pointer-events: none;
+}
+
+// Keep the popup interactive while its wrapper occupies no toolbar space.
+.chirper-popup-anchor {
+    position: absolute;
+    top: 0;
+    right: 0;
+    margin-top: 0 !important;
+    background-color: transparent;
+    pointer-events: none;
+}
+
+.chirper-popup-anchor > :first-child {
+    pointer-events: auto;
+}
