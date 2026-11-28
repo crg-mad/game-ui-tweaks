@@ -7,10 +7,12 @@ import { registerModButtons } from "./mod-buttons";
 import { registerRightMenu } from "./right-menu";
 import { registerRoadOptions } from "./road-options";
 import { registerAnarchyOptions } from "./anarchy-options";
+import { registerVegetationOptions } from "./vegetation-options";
 
 const register: ModRegistrar = (registry) => {
     registerRoadOptions(registry);
     registerAnarchyOptions(registry);
+    registerVegetationOptions(registry);
     const GameButton = registry.registry.get(buttonPath)?.Button as ComponentType<ButtonProps> | undefined;
     if (!GameButton || !registry.registry.get("game-ui/modding/modding-hook.tsx")?.ModdingHook) return;
 

@@ -16,6 +16,8 @@ namespace UICleaner
             m_Setting = Mod.Settings;
             m_Setting.InitializeModAvailability();
 
+            BindValue(nameof(Setting.HideVegetationSlopeControls),
+                settings => settings.HideVegetationSlopeControls && !settings.IsTreeControllerInactive());
             Bind(nameof(Setting.ContourLines), settings => settings.ContourLines);
             Bind(nameof(Setting.Encyclopedia), settings => settings.Encyclopedia);
             Bind(nameof(Setting.FollowedCitizens), settings => settings.FollowedCitizens);

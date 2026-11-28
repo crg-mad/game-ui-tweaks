@@ -1,6 +1,6 @@
 # Game UI Tweaks
 
-Open **Options → Game UI Tweaks** and choose **Buttons**, **Unified Road Tools**, or **Snapping Defaults** from the tabs at the top. The **Buttons** tab contains both **Vanilla Buttons** and **Mod Buttons**. Each supported button has three choices that take effect in the current city.
+Open **Options → Game UI Tweaks** and choose **Buttons**, **Unified Road Tools**, **Snapping Defaults**, or **Vegetation Tools** from the tabs at the top. The **Buttons** tab contains both **Vanilla Buttons** and **Mod Buttons**. Each supported button has three choices that take effect in the current city.
 
 - **Keep in place** shows the button in its original toolbar.
 - **Move to Universal Mods** places the button in the built-in menu on the right and closes the gap it leaves.
@@ -14,6 +14,12 @@ Open **Options → Game UI Tweaks** and choose **Buttons**, **Unified Road Tools
 The **Mod Buttons** dropdowns are available for mods that loaded with the current playset. A missing or inactive mod has a grayed-out dropdown that shows **Keep in place**. Both Find It dropdowns share the same availability. Saved placements return the next time their mod loads.
 
 Game UI Tweaks saves preferences separately from city saves. New installations start with **Keep in place** for every toolbar button. Each category has its own reset button at the bottom. **Reset Vanilla Buttons** and **Reset Mod Buttons** restore the original placements for their respective buttons. **Reset Unified Road Tools** applies the defaults listed below. **Reset Snapping Defaults** checks all eight snapping options. Each reset applies and saves only its category's defaults. Existing saved choices carry over. The Traffic entry controls the cone icon from Traffic by krzychu124. Traffic Lights Enhancement has its own entry for the signal icon. Each Find It choice removes its own desktop toolbar divider when its button moves or is hidden.
+
+## Vegetation Tools
+
+**Hide Min/Max Slope** removes Tree Controller's **Min Slope** and **Max Slope** rows from the desktop placement panel. The surrounding rows close the gap immediately. The current slope limits still apply. The toggle starts off, and **Reset Vegetation Tools** restores that default.
+
+The toggle is greyed out when Tree Controller is missing or disabled in the active playset. The saved choice takes effect again when Tree Controller loads.
 
 ## Unified Road Tools
 
@@ -62,6 +68,8 @@ Version 1.1.0 adds Chirper, Network Tools, and Traffic Lights Enhancement and ch
 - [src/anarchy-options.tsx](src/anarchy-options.tsx) matches Anarchy's original localized section titles and upgrade icon props in the desktop tool panel. It preserves the original row components and only renders each row when expanded. The expansion controls use the game's `ToolButton` and [styles for the letter icons](src/anarchy-options.module.scss). The native setting uses the loaded-mod check for the `Anarchy` assembly.
 - The road scope system seeds `NetToolSystem.selectedSnap` before the game's tool UI publishes the selection. It intersects the configurable flags with both masks from `GetAvailableSnapMask` to limit changes to controls the game exposes. It tracks initialized flags by `UIObjectData.m_Group`, the same category used by the game's temporary snapping preferences. A city load clears that tracking, and a settings edit invalidates only the affected flags. Contour line display is a separate control.
 
+- [src/vegetation-options.tsx](src/vegetation-options.tsx) matches Tree Controller's localized slope labels and numeric control props in the desktop tool panel. It was checked against the installed Paradox Mods package `75993_32`. If Tree Controller changes these rows, inspect its `Tree_Controller.mjs` for the slope localization keys and Section children. The hook leaves slope values and Tree Controller's own visibility rules in place.
+
 ## Rebuild and install
 
 Use Node.js 18 or later and the official Cities: Skylines II modding toolchain. The native build uses the .NET Framework 4.8 targeting pack. Run these commands from the project folder in PowerShell.
@@ -87,8 +95,6 @@ Get-ChildItem -LiteralPath '.\build\native\UICleaner' -File |
 ## Maintenance
 
 Update this README with each release. Record changed choices, defaults, UI hooks, and tested versions.
-
-Get the mod on [Paradox Mods](https://mods.paradoxplaza.com/mods/169811/Windows). See the [changelog](CHANGELOG.md) for the latest update.
 
 - This build targets Cities: Skylines II 1.6.4f1, Road Builder 0.8.0 (Paradox Mods 87190), Platter 1.6.4 (125278), Traffic 0.2.13 (80095), Find It 2.0 (77240), Network Tools 1.6.0 (133736), and Traffic Lights Enhancement 1.2.0.0 (128911). The desktop Contour Lines hook covers both desktop toolbar layouts.
 - Check `UICleaner.log`, `Modding.log`, and `UI.log` under `%CSII_USERDATAPATH%\Logs` for Options registration, loaded modules, and UI errors.

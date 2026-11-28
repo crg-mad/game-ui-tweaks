@@ -1,3 +1,7 @@
+# Game UI Tweaks 1.4.2
+
+- Added a **Vegetation Tools** tab in settings with a **Hide Min/Max Slope** option. It removes Tree Controller's two slope rows for simplicity.
+
 # Game UI Tweaks 1.4.1
 
 - Reorganized the settings page into sections: **Buttons**, **Unified Road Tools**, and **Snapping Defaults** tabs.

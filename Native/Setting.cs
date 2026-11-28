@@ -18,12 +18,13 @@ namespace UICleaner
     }
 
     [FileLocation("ModsSettings/UICleaner/UICleaner")]
-    [SettingsUITabOrder(ButtonsTab, RoadToolsTab, SnappingTab)]
-    [SettingsUIGroupOrder(VanillaButtons, ModButtons, UnifiedRoadTools, SnappingDefaults)]
+    [SettingsUITabOrder(ButtonsTab, RoadToolsTab, SnappingTab, VegetationTools)]
+    [SettingsUIGroupOrder(VanillaButtons, ModButtons, UnifiedRoadTools, SnappingDefaults, VegetationTools)]
     [SettingsUIShowGroupName(VanillaButtons, ModButtons)]
     public sealed class Setting : ModSetting
     {
         internal const string AssetName = nameof(UICleaner);
+        public const string VegetationTools = "VegetationTools";
         public const string ButtonsTab = "Buttons";
         public const string RoadToolsTab = "RoadTools";
         public const string SnappingTab = "Snapping";
@@ -37,6 +38,17 @@ namespace UICleaner
         public Setting(IMod mod) : base(mod)
         {
             SetDefaults();
+        }
+
+        [SettingsUISection(VegetationTools, VegetationTools)]
+        [SettingsUIDisableByCondition(typeof(Setting), nameof(IsTreeControllerInactive))]
+        public bool HideVegetationSlopeControls { get; set; }
+
+        [SettingsUIButton]
+        [SettingsUISection(VegetationTools, VegetationTools)]
+        public bool ResetVegetationTools
+        {
+            set { if (value) ResetSection(SetVegetationToolDefaults); }
         }
 
         [SettingsUISection(ButtonsTab, VanillaButtons)]
@@ -228,6 +240,7 @@ namespace UICleaner
         public bool IsFindItInactive() => IsModInactive("FindIt");
         public bool IsNetworkToolsInactive() => IsModInactive("NetworkTools");
         public bool IsTrafficLightsEnhancementInactive() => IsModInactive("C2VM.TrafficLightsEnhancement");
+        public bool IsTreeControllerInactive() => IsModInactive("Tree_Controller");
 
         private bool IsModInactive(string assemblyName) => m_LoadedModAssemblies?.Contains(assemblyName) != true;
 
@@ -270,6 +283,7 @@ namespace UICleaner
 
         public override void SetDefaults()
         {
+            SetVegetationToolDefaults();
             SetVanillaButtonDefaults();
             SetModButtonDefaults();
             SetUnifiedRoadToolDefaults();
@@ -290,6 +304,11 @@ namespace UICleaner
             FollowedCitizens = ButtonPlacement.KeepInPlace;
             EventJournal = ButtonPlacement.KeepInPlace;
             Chirper = ButtonPlacement.KeepInPlace;
+        }
+
+        private void SetVegetationToolDefaults()
+        {
+            HideVegetationSlopeControls = false;
         }
 
         private void SetModButtonDefaults()
@@ -340,6 +359,12 @@ namespace UICleaner
             return new Dictionary<string, string>
             {
                 { m_Setting.GetSettingsLocaleID(), "Game UI Tweaks" },
+                { m_Setting.GetOptionTabLocaleID(Setting.VegetationTools), "Vegetation Tools" },
+                { m_Setting.GetOptionGroupLocaleID(Setting.VegetationTools), "Vegetation Tools" },
+                { m_Setting.GetOptionLabelLocaleID(nameof(Setting.HideVegetationSlopeControls)), "Hide Min/Max Slope" },
+                { m_Setting.GetOptionDescLocaleID(nameof(Setting.HideVegetationSlopeControls)), "Hide Tree Controller's Min Slope and Max Slope rows without changing their values. Applies immediately when Tree Controller is active." },
+                { m_Setting.GetOptionLabelLocaleID(nameof(Setting.ResetVegetationTools)), "Reset Vegetation Tools" },
+                { m_Setting.GetOptionDescLocaleID(nameof(Setting.ResetVegetationTools)), "Show the Min Slope and Max Slope rows wherever Tree Controller normally shows them." },
                 { m_Setting.GetOptionTabLocaleID(Setting.ButtonsTab), "Buttons" },
                 { m_Setting.GetOptionTabLocaleID(Setting.RoadToolsTab), "Unified Road Tools" },
                 { m_Setting.GetOptionTabLocaleID(Setting.SnappingTab), "Snapping Defaults" },
